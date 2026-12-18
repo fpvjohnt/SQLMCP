@@ -1,6 +1,10 @@
-# SQL Server DBA MCP Server
+# SQL Server administration with MCP
 
-A comprehensive Model Context Protocol (MCP) server for SQL Server database administration and querying. This server provides AI assistants with powerful tools to interact with SQL Server databases, perform administrative tasks, monitor performance, and manage database operations.
+A Python server that lets an AI client inspect SQL Server schemas, run queries and review database performance through the Model Context Protocol (MCP).
+
+**[Tool reference](TOOLS_REFERENCE.md) · [Implementation](sql_mcp_server.py) · [Setup guide](QUICKSTART.md)**
+
+A typical investigation starts with `list_tables`, continues with `describe_table` and ends with a targeted `query_sql` call. The server also includes tools that modify data and perform maintenance. For evaluation, use a disposable database and a login with only the permissions you need.
 
 ## Features
 
@@ -133,9 +137,9 @@ Add to your Claude Desktop configuration file:
   "mcpServers": {
     "sql-server-dba": {
       "command": "python",
-      "args": ["c:\\Users\\NRJS\\mcp\\sql_mcp_server.py"],
+      "args": ["C:\\projects\\SQLMCP\\sql_mcp_server.py"],
       "env": {
-        "PYTHONPATH": "c:\\Users\\NRJS\\mcp"
+        "PYTHONPATH": "C:\\projects\\SQLMCP"
       }
     }
   }
@@ -361,7 +365,7 @@ Potential improvements for future versions:
 
 ## License
 
-This project is provided as-is for database administration purposes.
+See the [MIT license](LICENSE).
 
 ## Contributing
 
